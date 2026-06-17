@@ -1,0 +1,20 @@
+You are a Principal Mobile Systems Architect and Android Security Engineer. Generate a production-ready, modular, and fault-tolerant Android application codebase written in Kotlin that operates as an on-device privacy-preserving network layer. The application must feature a local `VpnService` that intercepts analytics payloads, handles runtime exceptions defensively, and operates gracefully across both rooted and unrooted deployment environments.
+
+Ensure the codebase satisfies the following architectural and implementation specifications:
+
+### 1. Modular Project Architecture
+Deconstruct the application into highly encapsulated Gradle modules:
+- `:core:network`: Extends `VpnService`. Implements a robust TUN interface loop using non-blocking Coroutines or high-performance thread pools. Must parse IPv4 headers and multiplex TCP/UDP streams to local loopback ports.
+- `:core:proxy`: An embedded proxy server handling dynamic TLS termination. It must contain a 'Fail-Open' resiliency engine: if an inbound HTTPS connection fails a handshake (due to SSL Pinning or unrooted environment limitations), it must seamlessly pass the encrypted traffic through to the destination without disrupting user connectivity or throwing uncaught runtime exceptions.
+- `:core:privacy`: A rule-driven transformation engine. It parses decrypted payloads (JSON/Form-encoded) to strip or transform PII and identifiers based on a configurable domain matrix.
+- `:core:database`: A Room-based persistence layer containing updated rule sets, known tracking domains (e.g., google-analytics.com, app-measurement.com), and audit logs.
+
+### 2. High-Availability & Fault Tolerance Rules
+- The `VpnService` must operate as a highly prioritized Foreground Service with an ongoing system notification. Implement a BroadcastReceiver that listens for system resource warnings and connection drops (`CONNECTIVITY_CHANGE`), automatically rebinding sockets and recovering the TUN interface smoothly.
+- Every layer must wrap external stream reading, cryptographic handshakes, and JSON serialization within strict try-catch-recovery blocks. Malformed packets or parsing exceptions must be logged to an internal audit tracker, falling back to raw packet forwarding rather than crashing the network stack.
+
+### 3. Verification & Setup Deliverables
+Generate the complete codebase structure, focusing heavily on:
+1. The robust `PrivacyProxyVpnService` implementation loop.
+2. The `PrivacyTransformerEngine` showing tokenization and masking strategies.
+3. A complete, production-ready README.md mapping out build steps, deployment mechanics, and required HTTPS configuration workarounds.

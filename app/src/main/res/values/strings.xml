@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AnalyticsGuard</string>
+    <string name="vpn_channel_name">AnalyticsGuard VPN</string>
+    <string name="vpn_channel_description">VPN service for intercepting analytics traffic</string>
+    <string name="vpn_notification_title">AnalyticsGuard Active</string>
+    <string name="vpn_notification_text">Monitoring analytics traffic</string>
+    <string name="start_vpn">Start Protection</string>
+    <string name="stop_vpn">Stop Protection</string>
+    <string name="vpn_running">VPN is running</string>
+    <string name="vpn_stopped">VPN is stopped</string>
+    <string name="requests_processed">Requests processed</string>
+    <string name="pii_stripped">PII fields stripped</string>
+</resources>
